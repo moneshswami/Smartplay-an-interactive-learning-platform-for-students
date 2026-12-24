@@ -1,0 +1,143 @@
+.signin dialog {
+  margin: auto;
+  border: 1px solid #dce4fc;
+  border-radius: 22px;
+  padding: 1.65rem;
+  width: min(410px, 92vw);
+  color: var(--ink);
+  box-shadow: 0 22px 100px #15275535;
+}
+.signin dialog::backdrop {
+  background: #14264866;
+  backdrop-filter: blur(4px);
+}
+.signin h2 {
+  margin: 0.5rem 0 1rem;
+}
+.signin fieldset,
+.signin label {
+  display: grid;
+  gap: 0.65rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.signin label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 0.3rem;
+}
+.signin input {
+  width: 100%;
+  font-size: 1rem;
+}
+.signin .separator {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #526284;
+}
+.signin .google {
+  background: #f2f7ff;
+}
+.signin .close-auth {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  border: 0;
+  padding: 0.45rem;
+}
+.signin p {
+  overflow-wrap: anywhere;
+  margin: 0.7rem 0;
+}
+.signin p:empty {
+  display: none;
+}
+.signin .primary {
+  width: 100%;
+}
+.loading {
+  padding: 3rem;
+  text-align: center;
+}
+.signin dialog {
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.signin select {
+  width: 100%;
+  font-size: 1rem;
+}
+.signin small {
+  color: #465775;
+  line-height: 1.5;
+}
+.signin p,
+.learner {
+  overflow-wrap: anywhere;
+}
+.signin.setup {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #e3f5ff, #fff0fa);
+}
+.setup .panel {
+  width: min(440px, 100%);
+  min-width: 0;
+  padding: 1.6rem;
+}
+.learner {
+  font-weight: 700;
+  color: #3649a6;
+}
+.gate {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 410px);
+  place-content: center;
+  align-items: center;
+  gap: 6vw;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 5% 0%, #caf0ff, transparent 65%),
+    radial-gradient(ellipse at 100% 100%, #ffdfef, transparent 60%), #f3f1ff;
+}
+.gate .signin dialog {
+  position: static;
+  max-height: none;
+  width: 100%;
+  overflow: visible;
+}
+.welcome svg,
+.welcome span {
+  color: #4758d3;
+}
+.welcome h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.3rem, 5vw, 4.8rem);
+}
+.welcome p {
+  font-size: 1.15rem;
+  max-width: 34ch;
+}
+@media (max-width: 740px) {
+  .gate {
+    grid-template-columns: minmax(0, 410px);
+    padding: 1.1rem;
+    gap: 1rem;
+  }
+  .welcome {
+    text-align: center;
+  }
+  .welcome svg,
+  .welcome p {
+    display: none;
+  }
+  .welcome h1 {
+    font-size: 2rem;
+  }
+}

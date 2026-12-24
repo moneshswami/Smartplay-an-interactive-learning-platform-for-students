@@ -1,0 +1,167 @@
+.theme-toggle,
+.lesson .video-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+.theme-toggle {
+  position: absolute;
+  right: 1.1rem;
+  top: 1rem;
+  z-index: 4;
+  border-radius: 24px;
+}
+header {
+  padding-right: 10rem;
+}
+.gate {
+  padding-top: 5rem;
+}
+.setup.signin {
+  padding-top: 5rem;
+}
+.lesson {
+  margin: 0.85rem 0;
+}
+.lesson iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  border: none;
+  border-radius: 14px;
+  margin: 0.75rem 0;
+}
+.lesson a,
+.lesson small {
+  display: block;
+  margin: 0.4rem 0;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f1f3ff;
+  --muted: #bdc9e4;
+  --line: #354363;
+  --purple: #b7baff;
+  color: var(--ink);
+  background: #0c1325;
+}
+[data-theme="dark"] .gate,
+[data-theme="dark"] .setup {
+  background:
+    radial-gradient(ellipse at 10% 10%, #153b58, transparent 62%),
+    radial-gradient(ellipse at 95% 95%, #352953, transparent 60%), #0b1122;
+}
+[data-theme="dark"]
+  :is(aside, header, .signin dialog, .panel, .editor, .savebar, .stats > div) {
+  background: #151f36;
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-theme="dark"] :is(button, input, select, textarea, .signin .google) {
+  background-color: #202d49;
+  border-color: #405173;
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    .welcome svg,
+    .welcome span,
+    a,
+    .quiet,
+    .signin .quiet,
+    .learner,
+    .edit-trigger
+  ) {
+  color: #b6caff;
+}
+[data-theme="dark"]
+  :is(.brand, .quiet, .signin .close-auth, nav button, .week button) {
+  background: transparent;
+}
+[data-theme="dark"]
+  :is(
+    .signin small,
+    .nav-label,
+    .crumb,
+    .tracker small,
+    .week button,
+    .hero p,
+    .hero-copy > span,
+    .signin .separator,
+    nav button,
+    .subject > span:not(.subject-icon)
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"] :is(.primary, .hero-copy button, .brand-mark) {
+  background: #6465d9;
+  color: white;
+  box-shadow: 0 3px 0 #373997;
+}
+[data-theme="dark"] nav .active,
+[data-theme="dark"] .random {
+  background: #303466;
+  color: #e7e6ff;
+}
+[data-theme="dark"] .hero-copy {
+  background: linear-gradient(125deg, #173858, #243961);
+  border-color: #385783;
+}
+[data-theme="dark"] :is(.tracker, .sidebar-note) {
+  background: linear-gradient(140deg, #38233f, #322540);
+  border-color: #67405e;
+  color: var(--ink);
+}
+[data-theme="dark"] .week b:not(.done) {
+  background: #513954;
+  color: white;
+}
+[data-theme="dark"] .mint {
+  background: #143a3b;
+  border-color: #285d58;
+}
+[data-theme="dark"] .lilac {
+  background: #322951;
+  border-color: #544579;
+}
+[data-theme="dark"] .peach {
+  background: #402e2a;
+  border-color: #67493c;
+}
+[data-theme="dark"]
+  :is(
+    .feedback,
+    .answer-review,
+    .notice,
+    .subject .card-action,
+    .options button:enabled:hover
+  ) {
+  background: #243559;
+}
+[data-theme="dark"] .options .correct {
+  background: #154e41;
+}
+[data-theme="dark"] .options .incorrect {
+  background: #642e43;
+}
+[data-theme="dark"] .custom .panel {
+  color: #17294a;
+}
+@media (max-width: 715px) {
+  .theme-toggle {
+    top: 0.9rem;
+    right: 0.7rem;
+  }
+  .theme-toggle span {
+    display: none;
+  }
+  header {
+    padding-right: 1rem;
+  }
+  .gate {
+    padding-top: 3.8rem;
+  }
+}

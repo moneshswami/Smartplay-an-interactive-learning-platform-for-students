@@ -1,0 +1,244 @@
+.gate {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 560px) minmax(0, 430px);
+  gap: 9vw;
+  padding: 5rem 6vw;
+  background: #f2f5f8;
+}
+[data-theme="dark"] .gate {
+  background: linear-gradient(115deg, #0e1d2b, #101929 65%, #101828);
+}
+.gate .welcome {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 530px;
+}
+.wordmark {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+.gate .welcome h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(3.4rem, 6.6vw, 6.7rem);
+  font-weight: 400;
+  letter-spacing: -0.056em;
+  line-height: 1.04;
+  margin: 3.5rem 0 1.5rem;
+}
+.gate .welcome em,
+.gate .welcome svg {
+  color: #146a68;
+}
+[data-theme="dark"] .gate .welcome em,
+[data-theme="dark"] .gate .welcome svg {
+  color: #93dfcf;
+}
+.gate .welcome p {
+  max-width: 35ch;
+  font-size: 1.09rem;
+  line-height: 1.7;
+}
+.orbit-art {
+  position: absolute;
+  inset: -6% -8% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.orbit-art i {
+  position: absolute;
+  width: 78%;
+  height: 35%;
+  border: 1px solid #52b7ad45;
+  transform: rotate(-33deg);
+  border-radius: 50%;
+  right: 0;
+  top: 16%;
+}
+.orbit-art i:nth-child(2) {
+  transform: rotate(-43deg);
+}
+.orbit-art i:nth-child(3) {
+  transform: rotate(-53deg);
+}
+.orbit-art i:nth-child(4) {
+  transform: rotate(-63deg);
+}
+.orbit-art i:nth-child(5) {
+  transform: rotate(-73deg);
+}
+.orbit-art b {
+  position: absolute;
+  right: 19%;
+  top: 12%;
+  font-size: 2.3rem;
+  color: #d7ae70;
+}
+.gate .signin dialog {
+  border-radius: 20px;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  box-shadow: 0 18px 60px #0611271a;
+}
+[data-theme="dark"] .gate .signin dialog {
+  background: #172438;
+  border-color: #32435a;
+}
+.gate dialog > svg {
+  display: none;
+}
+.gate dialog h2 {
+  font-size: 1.85rem;
+  letter-spacing: -0.045em;
+  margin: 0 0 0.45rem;
+}
+.gate .signin .subtitle {
+  margin: 0 0 0.65rem;
+  font-size: 0.94rem;
+}
+.gate .signin fieldset {
+  gap: 0.78rem;
+}
+.gate .signin button {
+  border-radius: 9px;
+}
+.gate .signin .primary {
+  background: #146962;
+  color: white;
+  box-shadow: none;
+}
+[data-theme="dark"] .gate .signin .primary {
+  background: #9de5d7;
+  color: #112e32;
+}
+.gate .signin .apple {
+  background: #0c1119;
+  color: white;
+  border: 1px solid #435068;
+}
+.gate .signin .google {
+  background: white;
+  color: #182335;
+}
+.gate .signin .separator {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.separator:before,
+.separator:after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.gate .signin .quiet {
+  padding: 0.2rem;
+  font-size: 0.92rem;
+}
+.classroom,
+.schedule,
+.schedule label,
+.unit[open] {
+  display: grid;
+  gap: 1rem;
+}
+.classroom article {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+.classroom h3 {
+  margin: 0;
+}
+.classroom fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 0;
+}
+.classroom fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+}
+.classroom legend,
+.unit summary,
+.classroom summary {
+  font-weight: 750;
+  cursor: pointer;
+}
+.classroom input,
+.classroom select {
+  min-width: 0;
+}
+.classroom .tools {
+  margin: 0.85rem 0;
+}
+.classroom button:disabled {
+  opacity: 0.65;
+}
+.adult .content {
+  max-width: 950px;
+}
+.unit p {
+  margin: 0.8rem 0;
+}
+.classroom .notice {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .gate {
+    grid-template-columns: minmax(0, 440px);
+    gap: 1.4rem;
+    padding: 1rem 1rem 2rem;
+  }
+  .gate .welcome {
+    min-height: 0;
+    text-align: left;
+  }
+  .wordmark {
+    position: static;
+    font-size: 1.2rem;
+  }
+  .wordmark svg {
+    display: block;
+    width: 26px;
+  }
+  .gate .welcome h1 {
+    font-size: clamp(1.85rem, 7.6vw, 2.65rem);
+    margin: 1.3rem 0 0;
+  }
+  .gate .welcome br {
+    display: none;
+  }
+  .gate .welcome em {
+    margin-left: 0.22em;
+  }
+  .orbit-art {
+    display: none;
+  }
+  .adult header {
+    padding-right: 5rem;
+  }
+}
+.rolebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.gate .signin .rolebar button{font-size:.88rem;padding:.6rem .15rem;min-width:0}
+.gate .signin .rolebar [aria-pressed=true]{background:#146a68;color:white}
+[data-theme=dark] .gate .signin .rolebar [aria-pressed=true]{background:#99e7cf;color:#11283c}
+.signin input[type=checkbox]{width:auto;height:auto}
+.unit summary{overflow-wrap:anywhere}.unit[open] .tools{display:flex;gap:.6rem;flex-wrap:wrap}
+@media print{aside,header,footer,button,.theme-toggle,.tools{display:none!important}body,html,.panel{background:white!important;color:black!important}.layout{display:block}}

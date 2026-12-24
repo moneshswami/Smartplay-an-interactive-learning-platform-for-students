@@ -1,6 +1,6 @@
 # SmartPlay 2.0
 
-[Open SmartPlay](https://smartplay.azurejuice128.chatgpt.site/) · [Portfolio](https://moneshswami.github.io/Portfolio-/#projects) · [Data model](docs/SmartPlay-ER.pdf)
+[Open SmartPlay](https://smartplay.azurejuice128.chatgpt.site/) · [Portfolio](https://moneshswami.github.io/Portfolio-/#projects) · [Data model](docs/model.dot)
 
 SmartPlay helps students in Classes 1–6 practise questions and review their progress. The catalogue covers CBSE and Maharashtra State Board. Students can study by topic, teachers can assign exams, and linked parents can review results. The hosted app requires sign-in for personal learning features.
 

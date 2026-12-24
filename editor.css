@@ -1,0 +1,99 @@
+.intro {
+  flex-wrap: wrap;
+}
+.intro > div:first-child {
+  flex: 1;
+  min-width: 145px;
+}
+.edit-trigger,
+.tools,
+.tools button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.edit-trigger {
+  color: #354bc6;
+  border-color: #b9c6ff;
+}
+.editor {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  width: min(460px, calc(100vw - 2rem));
+  max-height: 78dvh;
+  overflow: auto;
+  background: white;
+  border: 1px solid #d6def6;
+  border-radius: 20px;
+  box-shadow: 0 12px 50px #14265738;
+  padding: 1rem;
+}
+.editor fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.editor legend {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+}
+.editor summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.fields,
+.editor label,
+.block-edit {
+  display: grid;
+  gap: 0.35rem;
+}
+.fields,
+.block-edit {
+  margin-top: 0.8rem;
+}
+.editor label {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.editor textarea {
+  width: 100%;
+  font: inherit;
+  resize: vertical;
+  border: 1px solid var(--line);
+  padding: 0.6rem;
+  border-radius: 10px;
+}
+.tools {
+  flex-wrap: wrap;
+}
+.tools button,
+.edit-trigger {
+  font-size: 0.875rem;
+  padding: 0.55rem 0.7rem;
+}
+.tools button:disabled {
+  opacity: 0.45;
+}
+.savebar {
+  position: sticky;
+  bottom: -1rem;
+  padding: 1rem 0;
+  background: #fff;
+}
+.custom,
+.hero-copy,
+.intro h1,
+.section-head h2 {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.custom button {
+  max-width: 100%;
+}
+.editor h3 {
+  margin: 0.85rem 0 0.5rem;
+}
