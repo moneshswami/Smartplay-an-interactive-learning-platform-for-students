@@ -10,9 +10,10 @@ const db = new Map(),
         .map((key) => ({ key })),
     }),
     get: async (k) =>
-      db.has(k) ? { json: async () => JSON.parse(db.get(k)) } : null,
+      db.has(k) ? { etag:db.get(k),json: async () => JSON.parse(db.get(k)) } : null,
     put: async (k, v, opt) => {
       if (opt?.onlyIf?.etagDoesNotMatch && db.has(k)) return null;
+      if (opt?.onlyIf?.etagMatches && db.get(k)!==opt.onlyIf.etagMatches) return null;
       db.set(k, v);
       return {};
     },
@@ -249,3 +250,35 @@ assert.equal((await records("a")).length,2);
 await call("a",{...updateCourse,percent:null});
 assert.equal((await records("a")).length,1);
 console.log("External percentages, CSV parsing, student isolation and reset passed");
+
+const duel=(who,op,extra={},status=200)=>call(who,{action:"room",op,...extra},"school",status);
+await duel("p","create",{},400);
+const {code}=await duel("a","create");
+assert.equal((await duel("a","join",{code})).ready,false);
+const joined=await duel("b","join",{code});
+assert(joined.ready && !("answer" in joined.question));
+await call("third",{role:"Student",school:"Test",medium:"English",subject:"",nickname:"three",board:"CBSE",grade:3,consent:"on"},"profile");
+await duel("third","join",{code},400);
+await duel("third","poll",{code},400);
+await duel("b","answer",{code,round:0,choice:9},400);
+const rounds=makeQuestions("Mathematics",3,"Standard",JSON.parse(db.get("duels/"+code)).seed);
+for(const [round,q] of rounds.entries()){
+  const choice=q.options.indexOf(q.answer);
+  const next=await Promise.all(["a","b"].map((uid,i)=>duel(uid,"answer",{code,round,choice:(choice+i)%q.options.length})));
+  assert(next.some(x=>x.waiting));
+  await duel("a","answer",{code,round,choice},400);
+  const state=await duel("a","poll",{code});
+  assert.equal(state.score,round+1);
+  assert.equal(state.peer,0);
+  assert.equal(state.round,round+1);
+}
+assert.equal((await duel("b","poll",{code})).review.length,5);
+for(const uid of ["a","b"])assert.equal((await call(uid,{action:"history"})).items.filter(x=>x.label==="Study Room").length,1);
+const savedRoom=JSON.parse(db.get("duels/"+code));
+db.set("duels/"+code,JSON.stringify({...savedRoom,ends:1}));
+await duel("a","poll",{code},400);
+console.log("Study rooms passed simultaneous answers, access, expiry, scoring and history checks");
+const mathsSix=resources.filter(l=>l.grade===6 && l.subject==="Mathematics" && l.number);
+assert.equal(mathsSix.length,28);
+assert(mathsSix.every(l=>l.note && l.example && l.quiz?.[0]?.explanation));
+console.log("All 28 numbered Class 6 mathematics chapters have guided practice");

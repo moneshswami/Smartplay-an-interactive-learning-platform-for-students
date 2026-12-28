@@ -6,7 +6,7 @@ SmartPlay helps students in Classes 1–6 practise questions and review their pr
 
 ## Source guide
 
-This is a standalone source snapshot of hosted version 20. Deployment settings have been moved to configuration. No production accounts, student records or installed dependencies are included.
+This is a standalone snapshot updated with two-player Study Rooms and 28 Class 6 maths guides. Deployment settings have been moved to configuration. No production accounts, student records or installed dependencies are included.
 
 | Area | Files |
 | --- | --- |
@@ -15,6 +15,8 @@ This is a standalone source snapshot of hosted version 20. Deployment settings h
 | Classrooms and exams | [classroom.jsx](classroom.jsx), [school.js](school.js) |
 | API and persistence | [worker.js](worker.js), [bundle.mjs](bundle.mjs) |
 | Automated checks | [verify.mjs](verify.mjs) |
+
+Study Rooms use two student accounts in the same class and board. Enter a private 10-character code within 30 minutes. The server scores five synchronized rounds and stores the results in practice history.
 
 ## Local setup
 

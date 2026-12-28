@@ -1,3 +1,4 @@
+import {Rooms} from "./Rooms.jsx";
 import { rememberTheme } from "./cookies.jsx";
 import {routes,locationFor,Navigation,enter,useLocation} from "./navigation.jsx";
 import { registeredShelf, resumeLesson } from "./catalogue.js";
@@ -74,7 +75,7 @@ const initial = {
   grade: 3,
   history: [],
   tests: [],
-  rooms: {},
+
   plan: "Free",
 };
 const navigation = [
@@ -161,7 +162,7 @@ function App({ student, profile, onProfile, registration }) {
   const [answers, setAnswers] = useState(savedQuiz?.answers || []);
   const [complete, setComplete] = useState(savedQuiz?.complete || false);
   React.useEffect(() => { try { sessionStorage.setItem(key+":quiz",JSON.stringify({session,index,answers,complete})); } catch {} },[key,session,index,answers,complete]);
-  const [code, setCode] = useState("");
+
   const [notice, setNotice] = useState("");
   const [difficulty, setDifficulty] = useState("Standard");
   const info = useStreak(data.history, student);
@@ -280,17 +281,6 @@ function App({ student, profile, onProfile, registration }) {
       ],
     });
     setComplete(true);
-  }
-  function createRoom() {
-    const newCode = crypto.randomUUID().slice(0, 6).toUpperCase();
-    update({
-      rooms: {
-        ...data.rooms,
-        [newCode]: { grade: data.grade, seed: Date.now() % 1000 },
-      },
-    });
-    setCode(newCode);
-    setNotice("Room " + newCode + " is ready for a shared-device challenge.");
   }
   function subjectCards() {
     return (
@@ -775,44 +765,9 @@ function App({ student, profile, onProfile, registration }) {
                 </section>
               )}
               {role === "Student" && page === "Study Rooms" && (
-                <section className="panel">
-                  <h2>Shared-device challenge</h2>
-                  <p>
-                    Create a code and take turns solving the same set of
-                    questions on this device.
-                  </p>
-                  <button className="primary" onClick={createRoom}>
-                    Create room
-                  </button>
-                  <form
-                    className="form room"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      const room = data.rooms[code.trim().toUpperCase()];
-                      if (room)
-                        begin(
-                          "Mathematics",
-                          "Study Room",
-                          room.grade,
-                          room.seed,
-                        );
-                      else
-                        setNotice("Enter a room code created on this device.");
-                    }}
-                  >
-                    <label>
-                      Room code
-                      <input
-                        value={code}
-                        maxLength="6"
-                        required
-                        onChange={(e) => setCode(e.target.value.toUpperCase())}
-                        placeholder="6-character code"
-                      />
-                    </label>
-                    <button>Join room</button>
-                  </form>
-                </section>
+                <Rooms student={student} profile={profile} onFinish={entry=>{
+                  if(!data.history.some(h=>h.uid===entry.uid))update({history:[entry,...data.history]})
+                }}/>
               )}
               {role === "Student" && page === "Plans" && (
                 <>

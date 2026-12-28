@@ -138,6 +138,7 @@ function Privacy() {
         progress and results. Verified teachers manage their linked students and
         see results for their own exams. The project owner reviews teacher
         verification requests. Treat single-use linking codes as private.
+        Study rooms store account identifiers, answers and scores on the server. Your classmate sees your score, not your account details. Room access expires after 30 minutes. Keep your code private.
       </p>
       <h2 id="cookies">Cookies and browser storage</h2>
       <p>

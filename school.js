@@ -32,6 +32,49 @@ async function school(request, bucket, me, profile, headers) {
   )
     return fail("Invalid request.");
   const action = input.action;
+  if (action === "room") {
+    if (!student) return fail("Student access only.");
+    const grade = Number(profile.grade), board = profile.board;
+    const {op,round,choice}=input;
+    const code=op==="create"?crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase():input.code;
+    if(typeof code!=="string"||!/^[A-F0-9]{10}$/.test(code))return fail("Check your room code.");
+    const key="duels/"+code;
+    for(let retry=0;retry<5;retry++){
+      const obj=await bucket.get(key);
+      let room=await obj?.json(), dirty=false;
+      if(op==="create"){
+        if(room)return fail("Create a new code.");
+        room={grade,board,players:[me],answers:[[],[]],seed:crypto.getRandomValues(new Uint32Array(1))[0]%100000,ends:Date.now()+1800000,uid:crypto.randomUUID()};
+        dirty=true;
+      }
+      if(!room||room.ends<=Date.now()||room.grade!==grade||room.board!==board)return fail("Room unavailable. Check the class, board and code.");
+      if(op==="join"&&!room.players.includes(me)&&room.players.length===1){
+        room.players.push(me);dirty=true;
+      }
+      const i=room.players.indexOf(me);
+      if(i<0)return fail("Room unavailable.");
+      const mine=room.answers[i],other=room.answers[1-i];
+      const paper=makeQuestions("Mathematics",grade,"Standard",room.seed);
+      if(op==="answer"){
+        if(room.players.length!==2||round!==mine.length||round>other.length||!Number.isInteger(choice)||!paper[round]?.options.hasOwnProperty(choice))return fail("Round changed. Refresh the room.");
+        mine.push(choice);dirty=true;
+      }
+      if(dirty && !await put(key,room,{onlyIf:obj?{etagMatches:obj.etag}:{etagDoesNotMatch:"*"}}))continue;
+      const n=Math.min(mine.length,other.length);
+      const score=a=>a.slice(0,n).filter((v,j)=>paper[j].options[v]===paper[j].answer).length;
+      const q=paper[n],ready=room.players.length===2;
+      const result={code,ends:room.ends,ready,round:n,total:paper.length,score:score(mine),peer:score(other),waiting:mine.length>n};
+      if(ready&&q&&mine.length===n)result.question={prompt:q.prompt,options:q.options};
+      if(!q){
+        result.review=paper.map((q,j)=>({...q,selected:q.options[mine[j]]}));
+        result.entry={uid:room.uid,grade,board,label:"Study Room",subject:"Mathematics",score:result.score,total:n,day:new Date(Date.now()+19800000).toISOString().slice(0,10)};
+        await put("practice/"+me+"/"+room.uid,result.entry,{onlyIf:{etagDoesNotMatch:"*"}});
+      }
+      return json(result);
+    }
+    return fail("Room busy. Try again.");
+  }
+
   if (action === "reviews" && profile.owner)
     return json({ pending: await list("reviews/") });
   if (

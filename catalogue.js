@@ -1,3 +1,4 @@
+import { mathsGuides } from "./math-six.js";
 import { courses } from "./study-courses.js";
 import books from "./books.json" with { type: "json" };
 import { course, bank } from "./course.js";
@@ -56,6 +57,7 @@ export const resources = books.flatMap(({ rows, ...b }, i) =>
     page,
     id: 1000 + i * 100 + j,
     board: boards[+b.url.includes("ebalbharati")],
+    ...mathsGuides.get(i + "." + j),
     ...guides.get(i + "." + j),
   })).sort((a,b)=>a.number-b.number),
 );
