@@ -26,6 +26,8 @@ fs.writeFileSync(
     "const studyScope=new Map(" +
     JSON.stringify(all.map(({id,grade,board,links}) => [id,{grade,board,links:links?.length}])) +
     ");\n" +
+    fs.readFileSync("coach.js", "utf8").replaceAll("export ", "") + "\n" +
+    fs.readFileSync("mysql-store.js", "utf8") + "\n" +
     fs.readFileSync("school.js", "utf8") +
     "\n" +
     fs.readFileSync("worker.js", "utf8"),

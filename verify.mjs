@@ -282,3 +282,29 @@ const mathsSix=resources.filter(l=>l.grade===6 && l.subject==="Mathematics" && l
 assert.equal(mathsSix.length,28);
 assert(mathsSix.every(l=>l.note && l.example && l.quiz?.[0]?.explanation));
 console.log("All 28 numbered Class 6 mathematics chapters have guided practice");
+
+const {observe,findHelp,suggestions}=await import("./coach.js");
+const weak=observe(undefined,false,3);
+assert(weak.p<0.24 && observe(undefined,true,3).p>0.24);
+const shelf6=registeredShelf({grade:6,board:"CBSE"});
+assert.equal(findHelp(shelf6,"What are fractions?")[0].title,"Fractions");
+assert.equal(suggestions(shelf6,[{id:6506,skill:weak}])[0].id,6506);
+const feedback={action:"study",id:8003,kind:"feedback",correct:false,choices:3};
+await call("a",{...feedback,id:8006},"school",400);
+await call("a",{...feedback,choices:0},"school",400);
+const learned=await call("a",feedback);
+assert.deepEqual(learned.entry.skill,weak);
+assert(learned.entry.bookmark);
+assert(!(await call("b",{action:"study"})).entries.some(x=>x.skill));
+for(const l of resources){
+ assert(l.note && l.example && l.quiz?.length,String(l.id));
+ for(let v=0;v<(l.variant?32:1);v++){
+  for(const q of studyQuestions(l,v)){
+   assert(q.prompt && q.explanation && q.options.every(x=>typeof x==="string"&&x.trim()));
+   assert.equal(q.options.filter(x=>x===q.answer).length,1);
+   assert.equal(new Set(q.options).size,q.options.length);
+   if(l.grade===1 && l.variant)assert(!q.options.includes("-1"));
+  }
+ }
+}
+console.log("Coach, account isolation and practice validated for",resources.length,"resources,",resources.filter(x=>x.variant).length,"with variable maths");

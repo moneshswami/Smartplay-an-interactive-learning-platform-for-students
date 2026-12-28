@@ -46,13 +46,14 @@ export default {
       !identity.emailVerified
     )
       return new Response(null, { status: 403 });
+    const store = identity ? learningStore(env) : null;
     if (url.pathname === "/api/page") {
       if (!owner) return new Response(null, { status: 403, headers });
       const key =
-        ((await legacyPrefix(env.BUCKET, "learning-hub/")) ||
+        ((await legacyPrefix(store, "learning-hub/")) ||
           "learning-hub/owner/") + "page.json";
       if (request.method === "GET") {
-        const item = await env.BUCKET.get(key);
+        const item = await store.get(key);
         return Response.json(item ? await item.json() : {}, { headers });
       }
       if (
@@ -88,29 +89,29 @@ export default {
         )
       )
         return new Response(null, { status: 400 });
-      await env.BUCKET.put(key, body);
+      await store.put(key, body);
       return Response.json({ saved: true }, { headers });
     }
     if (["/api/streak", "/api/profile", "/api/school"].includes(url.pathname)) {
       if (url.pathname !== "/api/streak") {
-        const old = await legacyPrefix(env.BUCKET, "profiles/students/");
+        const old = await legacyPrefix(store, "profiles/students/");
         const key =
           (old
             ? old + prefix.slice("firebase/".length)
             : "profiles/" + prefix) + "student.json";
         if (url.pathname === "/api/school") {
-          const record = await env.BUCKET.get(key);
+          const record = await store.get(key);
           if (!record) return new Response(null, { status: 403 });
           return school(
             request,
-            env.BUCKET,
+            store,
             prefix.split("/")[1],
             { ...(await record.json()), owner, accountEmail: identity.email },
             headers,
           );
         }
         if (request.method === "GET") {
-          const item = await env.BUCKET.get(key);
+          const item = await store.get(key);
           return Response.json(
             item ? { ...(await item.json()), owner } : null,
             { headers },
@@ -132,7 +133,7 @@ export default {
           !["", "Mathematics", "Science", "English"].includes(body.subject)
         )
           return new Response(null, { status: 400 });
-        const previous = await env.BUCKET.get(key);
+        const previous = await store.get(key);
         const role = previous
           ? (await previous.json()).role || "Student"
           : body.role || "Student";
@@ -185,7 +186,7 @@ export default {
           board: body.board,
           subject: body.subject,
         };
-        const saved = await env.BUCKET.put(key, JSON.stringify(values), {
+        const saved = await store.put(key, JSON.stringify(values), {
           onlyIf: previous
             ? { etagMatches: previous.etag }
             : { etagDoesNotMatch: "*" },
@@ -214,17 +215,17 @@ export default {
           )
         )
           return new Response(null, { status: 400 });
-        await Promise.all(days.map((d) => env.BUCKET.put(prefix + d, "1")));
+        await Promise.all(days.map((d) => store.put(prefix + d, "1")));
         return Response.json({ ok: true }, { headers });
       }
-      const old = await legacyPrefix(env.BUCKET, "students/");
+      const old = await legacyPrefix(store, "students/");
       const days = [];
       for (const path of old
         ? [prefix, old + prefix.slice("firebase/".length)]
         : [prefix]) {
         let cursor;
         do {
-          const result = await env.BUCKET.list({ prefix: path, cursor });
+          const result = await store.list({ prefix: path, cursor });
           days.push(
             ...result.objects.map((item) => item.key.slice(path.length)),
           );

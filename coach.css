@@ -1,0 +1,47 @@
+.study .coach {
+  margin: 1rem 0;
+  padding: clamp(0.9rem, 2vw, 1.5rem);
+  border: 1px solid #159c8e55;
+  border-radius: 1.25rem;
+  background: linear-gradient(120deg, #23ba9b12, #6a85ee0b);
+  color: inherit;
+}
+.study .coach h2,
+.study .coach h3 {
+  margin: 0.35rem 0;
+  color: inherit;
+}
+.study .coach form,
+.coach-grid section > div {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.study .coach form input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  width: auto;
+}
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+.coach-grid section {
+  border-radius: 1rem;
+  border: 1px solid #8095af55;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.coach-grid section > div {
+  margin-top: auto;
+}
+.study .coach-grid button {
+  font-size: 0.88rem;
+  padding: 0.5rem 0.75rem;
+}

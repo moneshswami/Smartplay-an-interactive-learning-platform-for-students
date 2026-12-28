@@ -6,3 +6,5 @@ dist/
 !.env.example
 .openai/hosting.json
 .dev.vars*
+
+backend/target/

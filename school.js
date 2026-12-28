@@ -167,16 +167,22 @@ async function school(request, bucket, me, profile, headers) {
       !Number.isInteger(input.id) ||
       input.id < 0 ||
       !allowed(input.id) ||
-      !["read", "bookmark", "complete"].includes(input.kind)
+      !["read", "bookmark", "complete", "feedback"].includes(input.kind)
     )
       return fail("Check lesson");
-    let prev = (await get(key + input.id)) || { id: input.id };
-    await put(key + input.id, {
-      ...prev,
-      at: Date.now(),
-      [input.kind]: input.kind === "bookmark" ? !!input.on : true,
-    });
-    return json({ ok: true });
+    const {kind,id}=input;
+    if(kind==="feedback" && (typeof input.correct!=="boolean" || ![2,3,4,5].includes(input.choices)))
+      return fail("Invalid feedback");
+    for(let attempt=0;attempt<5;attempt++){
+      const item=await bucket.get(key+id);
+      const next=item?await item.json():{id};
+      next.at=Date.now();
+      if(kind==="feedback")next.skill=observe(next.skill,input.correct,input.choices);
+      else next[kind]=kind==="bookmark"?!!input.on:true;
+      if(await put(key+id,next,{onlyIf:item?{etagMatches:item.etag}:{etagDoesNotMatch:"*"}}))
+        return json({ok:true,entry:next});
+    }
+    return fail("Please retry your update.");
   }
   const linkKey = (child, adult) => "links/" + child + "/" + adult;
   const indexKey = (child, adult) => "roster/" + adult + "/" + child;

@@ -1,3 +1,6 @@
+import {numberGuide} from "./maths.js";
+import {discovery} from "./discovery.js";
+import {readingGuide} from "./literacy.js";
 import { mathsGuides } from "./math-six.js";
 import { courses } from "./study-courses.js";
 import books from "./books.json" with { type: "json" };
@@ -57,8 +60,12 @@ export const resources = books.flatMap(({ rows, ...b }, i) =>
     page,
     id: 1000 + i * 100 + j,
     board: boards[+b.url.includes("ebalbharati")],
-    ...mathsGuides.get(i + "." + j),
-    ...guides.get(i + "." + j),
+    ...(guides.get(i+"."+j) || mathsGuides.get(i+"."+j) ||
+      numberGuide(i,j,b.grade) || discovery(i,j) ||
+      readingGuide({...b,rows},title,i,j) ||
+      (i===27?{note:"A repeating design uses a small unit several times.",example:"Stamp a circle, then a triangle, and repeat the pair.",quiz:[{prompt:"Circle, triangle, circle, triangle. What comes next?",answer:"Circle",options:["Square","Circle","Star"],explanation:"The pair starts with a circle.",difficulty:"Easy"}]}:{})),
+
+
   })).sort((a,b)=>a.number-b.number),
 );
 export const all = [
@@ -71,7 +78,7 @@ export const all = [
     topic: l.title,
   })),
 ];
-export const questions = (l) => l.quiz || (l.board ? [] : bank(l));
+export const questions = (l, variation=0) => (variation && l.variant ? numberGuide(...l.variant,variation).quiz : l.quiz) || (l.board ? [] : bank(l));
 export function select({
   board,
   grade,

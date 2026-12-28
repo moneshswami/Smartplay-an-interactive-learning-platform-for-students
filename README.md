@@ -4,6 +4,12 @@
 
 SmartPlay helps students in Classes 1–6 practise questions and review their progress. The catalogue covers CBSE and Maharashtra State Board. Students can study by topic, teachers can assign exams, and linked parents can review results. The hosted app requires sign-in for personal learning features.
 
+## Adaptive study and Java storage
+
+Study Material includes a class-filtered coach, topic search and quizzes for 1,099 catalogued textbook resources. Bayesian knowledge tracing uses quiz responses to prioritise revision. Search uses term weighting in the class catalogue. Maths variants are generated from templates. Language tasks practise reading skills and reuse short original passages. The catalogue is not certified as a complete syllabus.
+
+The [Spring Boot and MySQL service](backend/README.md) implements optional persistence behind the existing Worker. See [integration checks](backend/check.mjs) for a local end-to-end test. The hosted account data stays on R2 until a separate service and data migration are configured.
+
 ## Source guide
 
 This is a standalone snapshot updated with two-player Study Rooms and 28 Class 6 maths guides. Deployment settings have been moved to configuration. No production accounts, student records or installed dependencies are included.

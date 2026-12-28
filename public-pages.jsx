@@ -132,6 +132,7 @@ function Privacy() {
       </p>
       <h2>Learning and linked accounts</h2>
       <p>
+        The study coach saves topic estimates based on quiz answers. Your search text stays in your browser.
         The site backend saves profiles, bookmarks, chapter activity, streak
         days, practice results, classroom links, exam assignments and
         submissions in its object storage. A linked parent can view a child’s

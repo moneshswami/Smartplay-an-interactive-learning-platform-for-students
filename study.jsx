@@ -1,3 +1,4 @@
+import {Coach} from "./Coach.jsx";
 import {External} from "./External.jsx";
 import {enter, remember} from "./navigation.jsx";
 import React, { useState, useEffect } from "react";
@@ -82,16 +83,8 @@ export function Study({ student, profile, routeChapter }) {
           E(saved);
           return;
         }
-        await call(student, { action: "study", kind, id, on });
-        E((old) => [
-          {
-            ...old.find((x) => x.id === id),
-            id,
-            at: Date.now(),
-            [kind]: kind === "bookmark" ? on : true,
-          },
-          ...old.filter((x) => x.id !== id),
-        ]);
+        const {entry}=await call(student,{action:"study",kind,id,...(kind==="feedback"?on:{on})});
+        E(old=>[entry,...old.filter(x=>x.id!==id)]);
       } catch (e) {
         M(e.message);
       }
@@ -135,18 +128,20 @@ export function Study({ student, profile, routeChapter }) {
     } else if (history.state?.sp?.fromStudy) history.back();
     else enter("/app/study");
   }
-  function test(ls) {
+  function test(ls,quick=false) {
     let q = ls
       .flatMap((l) =>
-        bank(l).map((v) => ({
+        bank(l,1+Math.floor(Math.random()*1000)).map((v) => ({
           ...v,
+          passage: l.activity?l.example:null,
+          lessonId: l.id,
           topic: l.title,
           subject: l.subject,
           board,
           grade,
         })),
       )
-      .filter((v) => difficulty === "All" || difficulty === v.difficulty);
+      .filter((v) => quick || difficulty === "All" || difficulty === v.difficulty);
     if (!q.length) {
       M("No questions at this difficulty. Choose All.");
       return;
@@ -159,7 +154,7 @@ export function Study({ student, profile, routeChapter }) {
     P(
       q.slice(
         0,
-        active
+        active || quick
           ? 5
           : { Subject: 10, Unit: 5, Midterm: 15, Final: 25, Mock: 10 }[type],
       ),
@@ -189,13 +184,16 @@ export function Study({ student, profile, routeChapter }) {
           className="panel schedule"
           onSubmit={(e) => {
             e.preventDefault();
+            if(result)return;
             Q(true);
+            for(const [i,q] of paper.entries())if(q.lessonId!==undefined)
+              sync(q.lessonId,"feedback",{correct:answers[i]===q.answer,choices:q.options.length});
             if (active && score === paper.length) sync(active.id, "complete");
             window.scrollTo(0, 0);
           }}
         >
           <h2>
-            {active ? active.title : type} test · {paper.length} questions
+            {active?.title || (paper.every(q=>q.lessonId===paper[0].lessonId)?paper[0].topic:type)} test · {paper.length} {paper.length===1?"question":"questions"}
           </h2>
           {result && (
             <strong>
@@ -228,6 +226,8 @@ export function Study({ student, profile, routeChapter }) {
                 <p>
                   {answers[i] === q.answer ? "Correct" : "Review"} · {q.answer}{" "}
                   — {q.explanation}
+                  {answers[i]!==q.answer && shelf.some(l=>l.id===q.lessonId)&&
+                    <button type="button" onClick={()=>{P([]);open(shelf.find(l=>l.id===q.lessonId))}}>Review lesson</button>}
                 </p>
               )}
             </fieldset>
@@ -265,6 +265,7 @@ export function Study({ student, profile, routeChapter }) {
             )}
             {active.note ? (
               <>
+                {active.activity&&<p><strong>{active.activity}</strong> · Original exercise for this class. Read the chapter in the linked book.</p>}
                 <strong>Learning goal</strong>
                 <p>
                   {active.goal ||
@@ -275,12 +276,11 @@ export function Study({ student, profile, routeChapter }) {
                 <p>{active.note}</p>
                 {active.example && (
                   <>
-                    <strong>Worked example</strong>
+                    <strong>{active.activity?"Read this passage":"Worked example"}</strong>
                     <p>{active.example}</p>
                   </>
                 )}
-                <strong>Remember</strong>
-                <p>{active.tip || active.note.split(". ")[0]}</p>
+                {active.tip && active.tip!==active.goal && active.tip!==active.note && <><strong>Remember</strong><p>{active.tip}</p></>}
                 <details key={active.id}>
                   <summary>
                     Try it · {active.question || active.quiz[0].prompt}
@@ -354,6 +354,7 @@ export function Study({ student, profile, routeChapter }) {
       ) : (
         <>
           <strong>Class {grade} · {board}</strong>
+          <Coach items={filtered} entries={entries} open={open} start={test}/>
           {routeChapter && !lesson && <p role="status">This chapter is outside your current course. Choose a chapter below.</p>}
           <div className="studyFilters">
             <label>
@@ -424,7 +425,7 @@ export function Study({ student, profile, routeChapter }) {
             <summary>Find more textbooks · {publisher}</summary>
             <p>
               These are selected resources. Check your school’s edition and
-              language. SmartPlay explanations are in English.
+              language. Most explanations are in English. Language exercises also use Hindi and Marathi.
             </p>
             <p>
               {board === "CBSE"
@@ -502,7 +503,7 @@ export function Study({ student, profile, routeChapter }) {
                     >
                       <small>
                         {l.subject} · {l.lang} ·{" "}
-                        {l.note ? "Practice" : l.overview && !l.number ? "Book overview" : "Official resource"}
+                        {l.activity || (l.note ? "Practice" : l.overview && !l.number ? "Book overview" : "Official resource")}
                       </small>
                       <br />
                       {l.number && !/^(Unit |[0-9]+[.])/.test(l.title) && l.number+". "}{l.title} {rec(l.id).bookmark ? " · Saved" : ""}{" "}
